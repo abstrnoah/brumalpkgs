@@ -1,0 +1,4 @@
+{ inputs, ... }: {
+  brumalpkgs.overlayAttrs.emplacetree =
+    final: prev: inputs.emplacetree.packages.${final.stdenv.hostPlatform.system}.default;
+}

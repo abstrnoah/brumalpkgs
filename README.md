@@ -23,7 +23,7 @@ All packages provided by this flake are created by `callPackage` and thus are ov
 This flake provides the following outputs:
 
 - `.#legacyPackages` - Equal to brumalpkgs' `pkgs` attribute set, which is obtained by passing `.#overlays` to upstream nixpkgs.
-- `.#packages` - Packages which are added or overridden by us.
+- `.#packages` - Packages which are added or overridden by us. Note this is always flattened and thus may not be in 1-1 correspondence with new packages appearing in brumalpkgs, in the case of package sets (e.g. `vimPlugins`).
 - `.#overlays` - Exactly the overlays which produce our `pkgs`.
 - `.#lib` - Small library of Nix utilities (for us, library means *not* dependent on `system`). Most notably: `mkPkgs` (see below).
 - `.#flakeModules` - TODO
@@ -54,7 +54,7 @@ Packages are generally defined in flake-parts modules under `packages/${name}.ni
 These are put into top-level modules (instead of `callPackage`able files) to give access to scope like `inputs`.
 That said, as many arguments as possible are put under `callPackage` scope so as to be overridable.
 
-At this time, all overlays are produced by a bespoke option `brumalpkgs.overlayAttrs`[^1].
+Most overlays are produced by a bespoke option `brumalpkgs.overlayAttrs`[^1].
 These are like overlays, but may only alter one package at a time.
 
 A package named `name` is added first as an overlay attribute `brmalpkgs.overlayAttrs.${name}`, then put in `.#overlays.${name}`.

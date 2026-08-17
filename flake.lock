@@ -1,5 +1,49 @@
 {
   "nodes": {
+    "agenix": {
+      "inputs": {
+        "darwin": [],
+        "home-manager": "home-manager",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1770165109,
+        "narHash": "sha256-9VnK6Oqai65puVJ4WYtCTvlJeXxMzAp/69HhQuTdl/I=",
+        "owner": "ryantm",
+        "repo": "agenix",
+        "rev": "b027ee29d959fda4b60b57566d64c98a202e0feb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ryantm",
+        "repo": "agenix",
+        "type": "github"
+      }
+    },
+    "emplacetree": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1713519201,
+        "narHash": "sha256-4LwNI9Bovz+IbeM+upr4R3RWRytdhVkaMAQqkNvRNaU=",
+        "owner": "abstrnoah",
+        "repo": "emplacetree",
+        "rev": "9915fa9ee035349bc1aa584643914165e9e91863",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abstrnoah",
+        "repo": "emplacetree",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -15,6 +59,45 @@
       "original": {
         "owner": "hercules-ci",
         "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1710146030,
+        "narHash": "sha256-SZ5L6eA7HJ/nmkzGG7/ISclqe6oZdOZTNoesiInkXPQ=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b1d9ab70662946ef0850d488da1c9019f3a9752a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "agenix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1745494811,
+        "narHash": "sha256-YZCh2o9Ua1n9uCvrvi5pRxtuVNml8X2a03qIFfRKpFs=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "abfad3d2958c9e6300a883bd443512c55dfeb1be",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
         "type": "github"
       }
     },
@@ -46,6 +129,23 @@
       "original": {
         "owner": "vic",
         "repo": "import-tree",
+        "type": "github"
+      }
+    },
+    "lists-vim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1664236636,
+        "narHash": "sha256-vlnUtBZMJEI/nme0baQ7HrEjg9RHGqqgiPAW2daqXnU=",
+        "owner": "abstrnoah",
+        "repo": "lists.vim",
+        "rev": "1483c87b878cc4ef8684d83f76997deae5989437",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abstrnoah",
+        "repo": "lists.vim",
+        "rev": "1483c87b878cc4ef8684d83f76997deae5989437",
         "type": "github"
       }
     },
@@ -82,10 +182,78 @@
     },
     "root": {
       "inputs": {
+        "agenix": "agenix",
+        "emplacetree": "emplacetree",
         "flake-parts": "flake-parts",
         "i3-new-workspace": "i3-new-workspace",
         "import-tree": "import-tree",
-        "nixpkgs": "nixpkgs"
+        "lists-vim": "lists-vim",
+        "nixpkgs": "nixpkgs",
+        "telescope-egrepify-nvim": "telescope-egrepify-nvim",
+        "wiki-vim": "wiki-vim"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "telescope-egrepify-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1766305247,
+        "narHash": "sha256-jBKeAOKWlTaN11n8lfaxCdz5dXooy+bj//u6fPiTnKM=",
+        "owner": "fdschmidt93",
+        "repo": "telescope-egrepify.nvim",
+        "rev": "cd9342b95c1a8cff2e41ba5041ae3912f47595cc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fdschmidt93",
+        "repo": "telescope-egrepify.nvim",
+        "type": "github"
+      }
+    },
+    "wiki-vim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1659322626,
+        "narHash": "sha256-3rqpMyp0UtJ3USWYaQHGIF3l8PKvGXoZ0Ii2ptCgGK0=",
+        "owner": "abstrnoah",
+        "repo": "wiki.vim",
+        "rev": "1f82f8a2fee6686e80386689b3ec67e97b0a8768",
+        "type": "github"
+      },
+      "original": {
+        "owner": "abstrnoah",
+        "repo": "wiki.vim",
+        "rev": "1f82f8a2fee6686e80386689b3ec67e97b0a8768",
+        "type": "github"
       }
     }
   },

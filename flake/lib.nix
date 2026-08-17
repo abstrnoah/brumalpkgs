@@ -37,5 +37,7 @@ in
     isRegularNixFile = name: type: type == "regular" && hasSuffix ".nix";
     removeNixSuffix = removeSuffix ".nix";
 
+    bogusArgForAttrNames = throw "This argument is bogus and was only passed to compute attribute names.";
+
   };
 }

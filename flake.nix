@@ -6,6 +6,22 @@
 
     i3-new-workspace.url = "github:mivort/i3-new-workspace";
     i3-new-workspace.flake = false;
+
+    emplacetree.url = "github:abstrnoah/emplacetree";
+    emplacetree.inputs.nixpkgs.follows = "nixpkgs";
+
+    agenix.url = "github:ryantm/agenix";
+    agenix.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.inputs.darwin.follows = "";
+
+    wiki-vim.url = "github:abstrnoah/wiki.vim/1f82f8a2fee6686e80386689b3ec67e97b0a8768";
+    wiki-vim.flake = false;
+
+    lists-vim.url = "github:abstrnoah/lists.vim/1483c87b878cc4ef8684d83f76997deae5989437";
+    lists-vim.flake = false;
+
+    telescope-egrepify-nvim.url = "github:fdschmidt93/telescope-egrepify.nvim";
+    telescope-egrepify-nvim.flake = false;
   };
 
   outputs =
