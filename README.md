@@ -42,13 +42,13 @@ We **never** access the flake outputs of `inputs.nixpkgs`.
 
 # Implementation details
 
-All packages are defined in `callPackage`-compatible files under `packages/${name}/package.nix`.
+Packages are generally defined in flake-parts modules under `packages/${name}.nix` or `packages/${name}/main.nix`.
 
-Packages which need to be merged into nixpkgs in a nontrivial way get an overlay in `overlays/{name}.nix`.
-Although this is impossible to enforce internally, by convention the overlay `overlays/{name}.nix` should only set `pkgs.name`.
+These are put into top-level modules (instead of `callPackage`able files) to give access to scope like `inputs`.
+That said, as many arguments as possible are put under `callPackage` scope so as to be overridable.
 
-The `.#overlays` output is a merge of trivial overlays from `packages/` plus those from `overlays/`, with the latter taking precedence.
+A package named `name` is always added first as an overlay `.#overlays.${name}`.
 
-The overlays in `.#overlays` are passed to the `import nixpkgs.nixpkgs` invocation described above.
+Then the overlays are all passed to nixpkgs as described above.
 
-The output `.#packages` is computed by looking for the attribute names of `.#overlays` in `pkgs`.
+Finally, `.#packages` is computed by looking for the attribute names of `.#overlays` in `pkgs`.

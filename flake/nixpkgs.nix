@@ -1,28 +1,21 @@
 {
   self,
-  config,
   lib,
   inputs,
   ...
 }:
 let
-  inherit (lib) mkOption types;
-  inherit (self.lib) overlayType;
+  inherit (lib) mkForce mapAttrsToList;
 in
 {
-  options.brumalpkgs.overlays = mkOption {
-    type = types.listOf overlayType;
-    default = [ ];
-  };
-
   config.perSystem =
     { system, ... }:
     {
       # NOTICE: This is the unique origin of flake-level `pkgs`.
-      _module.args.pkgs = lib.mkForce (
+      _module.args.pkgs = mkForce (
         import inputs.nixpkgs {
           inherit system;
-          inherit (config.brumalpkgs) overlays;
+          overlays = mapAttrsToList (_: v: v) self.overlays;
         }
       );
     };
