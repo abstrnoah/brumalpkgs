@@ -35,7 +35,7 @@ Note that we recommend using this instead of `pkgs.extend` for performance reaso
 
 # Nixpkgs use
 
-I have found it sometimes reason about *which* nixpkgs one is using, because everything in the ecosystem uses nixpkgs, and sometimes in ways which are not synced.
+I have found it sometimes difficult to reason about *which* nixpkgs one is using, because everything in the ecosystem uses nixpkgs, and sometimes in ways which are not synced.
 
 To avoid such confusion, here is a trace of how brumalpkgs uses nixpkgs:
 
