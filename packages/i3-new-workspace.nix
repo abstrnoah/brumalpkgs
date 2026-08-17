@@ -18,7 +18,5 @@ let
 
 in
 {
-  flake.overlays.${name} = final: prev: {
-    ${name} = final.callPackage package { };
-  };
+  brumalpkgs.overlayAttrs.${name} = final: prev: final.callPackage package { };
 }

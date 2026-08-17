@@ -1,4 +1,4 @@
-{ self, lib, ... }:
+{ config, lib, ... }:
 let
   inherit (lib) getAttrs attrNames removeAttrs;
 in
@@ -6,7 +6,8 @@ in
   perSystem =
     { pkgs, self', ... }:
     {
-      packages = getAttrs (attrNames self.overlays) pkgs;
-      legacyPackages = removeAttrs pkgs (attrNames self'.packages);
+      # NOTE: This automatically adds any overlayAttrs-modified packages to the packages output. However, if there are any overlays added outside of overlayAttrs, then their packages must be manually added to packages output.
+      packages = getAttrs (attrNames config.brumalpkgs.overlayAttrs) pkgs;
+      legacyPackages = pkgs;
     };
 }

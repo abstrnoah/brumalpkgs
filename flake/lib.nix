@@ -1,6 +1,12 @@
-{ lib, ... }:
+{
+  inputs,
+  lib,
+  self,
+  ...
+}:
 let
   inherit (lib)
+    mapAttrsToList
     mkOptionType
     isFunction
     mergeOneOption
@@ -10,6 +16,15 @@ let
 in
 {
   flake.lib = {
+
+    mkPkgs =
+      cfg@{ system, ... }:
+      import inputs.nixpkgs (
+        cfg
+        // {
+          overlays = (mapAttrsToList (_: v: v) self.overlays) ++ (cfg.overlays or [ ]);
+        }
+      );
 
     # From nixpkgs/nixos/modules/misc/nixpkgs.nix
     overlayType = mkOptionType {
