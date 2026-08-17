@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, lib, ... }:
 let
 
   inherit (lib)
@@ -44,8 +44,9 @@ in
   flake.brumalpkgs.overlays = defaultOverlays // customOverlays;
 
   perSystem =
-    { pkgs, ... }:
+    { pkgs, self', ... }:
     {
       packages = getAttrs (attrNames self.overlays) pkgs;
+      legacyPackages = removeAttrs pkgs (attrNames self'.packages);
     };
 }
