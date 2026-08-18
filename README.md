@@ -43,7 +43,7 @@ The flake input `nixpkgs` is invoked via `import inputs.nixpkgs { system, overla
 
 The value of this `import` is assigned to the top-level flake-parts attribute `_module.args.pkgs`. This is the **only** place in the entire flake where upstream nixpkgs is accessed.
 
-At this time, our version of nixpkgs is configured **solely** by adding to the `overlay` attribute in the `import` above.
+At this time, our version of nixpkgs is configured **solely** by adding to the `overlays` argument in the `import` above.
 
 We **never** access the flake outputs of `inputs.nixpkgs`.
 
@@ -57,7 +57,7 @@ That said, as many arguments as possible are put under `callPackage` scope so as
 Most overlays are produced by a bespoke option `brumalpkgs.overlayAttrs`[^1].
 These are like overlays, but may only alter one package at a time.
 
-A package named `name` is added first as an overlay attribute `brmalpkgs.overlayAttrs.${name}`, then put in `.#overlays.${name}`.
+A package named `name` is added first as an overlay attribute `brmalpkgs.overlayAttrs.${name}` (or, in special cases, via a nontrival overlay), then put into `.#overlays.${name}`.
 
 Then all the overlays are passed to nixpkgs as described above.
 
