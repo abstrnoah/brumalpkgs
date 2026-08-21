@@ -18,12 +18,41 @@ Moreover, we make no real effort to replicate nixpkgs' flake interface, so don't
 
 All packages provided by this flake are created by `callPackage` and thus are overridable.
 
+# How to set upstream nixpkgs
+
+The unique way of changing the upstream nixpkgs is by setting `inputs.brumalpkgs.inputs.nixpkgs`.
+
+# Flake-parts module
+
+Although you can use brumalpkgs just as you would nixpkgs as described above, if you plan to use brumalpkgs in flake-parts, then you'll probably prefer to use the shipped module.
+
+The `.#flakeModules.default` module provides two essential features:
+1. Configure brumalpkgs via flake-parts options, subsuming the `import inputs.brumalpkgs { /* nixpkgs configuration */ }` pattern.
+2. Automatically set flake-parts `pkgs` module argument to an instance of brumalpkgs which is configured via (1).
+
+The provided options are listed below, in the format `brumalpkgs.OPT = DEFAULT : TYPE` or `brumalpkgs.OPT : TYPE` if there is no default.
+
+Notice. "Flake brumalpkgs" refers to the instance of brumalpkgs which is passed `config.brumalpkgs.config // { inherit system; }` for each `system`, where `config.brumalpkgs.config` is the option described below. Note this instance will *probably diverge* from `inputs.brumalpkgs`. Thus, if you want to avoid mixing versions of nixpkgs, then you **must not** access `inputs.brumalpkgs` when `brumalpkgs.SET_FLAKE_PKGS = true`.
+
+What if you want multiple versions of nixpkgs/brumalpkgs in the same flake but with the same config? I recommend passing `brumalpkgs.config` to the other versions like `import inputs.nixpkgs-nonstandard-version brumalpkgs.config`.
+
+- `brumalpkgs.SET_FLAKE_PKGS = false : bool`
+    - Implements (2) above.
+    - Set the flake-parts `perSystem` argument `pkgs` to the "flake brumalpkgs".
+    - When this option is `false`, the other options have no effect.
+- `brumalpkgs.config = { inherit (config.brumalpkgs) overlays allowUnfreePredicate; } : attrsOf any`
+    - Implements (1) above.
+    - The config verbatim which is passed to the flake instance brumalpkgs
+- `brumalpkgs.overlays = inputs.brumalpkgs.overlaysList.
+
+
 # Flake outputs
 
 This flake provides the following outputs:
 
 - `.#legacyPackages` - Equal to brumalpkgs' `pkgs` attribute set, which is obtained by passing `.#overlays` to upstream nixpkgs.
 - `.#packages` - Packages which are added or overridden by us. Note this is always flattened and thus may not be in 1-1 correspondence with new packages appearing in brumalpkgs, in the case of package sets (e.g. `vimPlugins`).
+- `.#overlays` - Exactly the overlays which produce our `pkgs`.
 - `.#overlays` - Exactly the overlays which produce our `pkgs`.
 - `.#lib` - Small library of Nix utilities (for us, library means *not* dependent on `system`). Most notably: `mkPkgs` (see below).
 - `.#flakeModules` - TODO
