@@ -6,12 +6,12 @@
 }:
 let
   inherit (lib)
-    mapAttrsToList
     mkOptionType
     isFunction
     mergeOneOption
     hasSuffix
     removeSuffix
+    attrValues
     ;
 in
 {
@@ -22,7 +22,7 @@ in
       import inputs.nixpkgs (
         cfg
         // {
-          overlays = (mapAttrsToList (_: v: v) self.overlays) ++ (cfg.overlays or [ ]);
+          overlays = (attrValues self.overlays) ++ (cfg.overlays or [ ]);
         }
       );
 

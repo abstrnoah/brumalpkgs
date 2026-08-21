@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (lib) mkForce mapAttrsToList;
+  inherit (lib) mkForce;
   inherit (self.lib) mkPkgs;
 in
 {
