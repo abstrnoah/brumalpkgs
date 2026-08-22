@@ -1,13 +1,28 @@
-{ config, lib, ... }:
+{
+  lib,
+  self,
+  config,
+  ...
+}:
 let
-  inherit (lib) getAttrs attrNames removeAttrs;
+  inherit (lib) getAttrs attrNames concatMapAttrs;
+  inherit (self.lib) bogusArgForAttrNames;
 in
 {
   perSystem =
-    { pkgs, self', ... }:
+    { pkgs, ... }:
+    let
+
+      packagesFromOverlayPackages = getAttrs (attrNames config.brumalpkgs.overlayPackages) pkgs;
+
+      packagesFromOverlayPackageSets = concatMapAttrs (
+        setName: value:
+        getAttrs (attrNames (value (bogusArgForAttrNames { }) (bogusArgForAttrNames { }))) pkgs.${setName}
+      ) config.brumalpkgs.overlayPackageSets;
+
+    in
     {
-      # NOTE: This automatically adds any overlayAttrs-modified packages to the packages output. However, if there are any overlays added outside of overlayAttrs, then their packages must be manually added to packages output.
-      packages = getAttrs (attrNames config.brumalpkgs.overlayAttrs) pkgs;
       legacyPackages = pkgs;
+      packages = packagesFromOverlayPackages // packagesFromOverlayPackageSets;
     };
 }

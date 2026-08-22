@@ -2,7 +2,7 @@
 
 let
 
-  inherit (self.lib) overlayAttrsToOverlay;
+  inherit (self.lib) overlayAttrsToOverlays;
 
   module =
     {
@@ -15,6 +15,7 @@ let
       inherit (lib)
         mkOption
         mkEnableOption
+        mkIf
         types
         mkAfter
         mkForce
@@ -92,7 +93,7 @@ let
               overlays = cfg.overlays ++ (c.overlays or [ ]);
             }
           );
-        overlays = concatMap overlayAttrsToOverlay [
+        overlays = concatMap overlayAttrsToOverlays [
           cfg.overlayPackages
           cfg.overlayPackageSets
         ];
@@ -100,15 +101,17 @@ let
           inherit (cfg) overlays allowUnfreePackages;
         };
       };
-      config.perSystem =
+      config.perSystem = mkIf cfg.enable (
         { system, ... }:
         {
           _module.args.pkgs = mkForce (cfg.mkPkgs { inherit system; });
-        };
+        }
+      );
     };
 
 in
 {
-  # imports = [ module ];
-  config.flake.flakeModules.default = module;
+  config.flake.flakeModules.brumalpkgs = module;
+  config.flake.flakeModules.default = self.flakeModules.brumalpkgs;
+  imports = [ module ];
 }

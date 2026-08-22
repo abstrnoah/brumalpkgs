@@ -32,6 +32,7 @@
     }:
     flake-parts.lib.mkFlake { inherit inputs; } (import-tree [
       ./flake
-      ./packages
+      ./modules
+      # ./packages
     ]);
 }

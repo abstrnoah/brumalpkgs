@@ -13,35 +13,22 @@ let
     removeSuffix
     attrValues
     mapAttrs
+    mapAttrsToList
+    ;
+  inherit (self.lib)
+    overlayAttrsToNamedOverlays
     ;
 in
 {
   flake.lib = {
 
-    mkPkgs =
-      cfg@{ system, ... }:
-      import inputs.nixpkgs (
-        cfg
-        // {
-          overlays = (attrValues self.overlays) ++ (cfg.overlays or [ ]);
-        }
-      );
+    bogusArgForAttrNames =
+      { }: throw "This argument is bogus and was only passed to compute attribute names.";
 
-    # From nixpkgs/nixos/modules/misc/nixpkgs.nix
-    overlayType = mkOptionType {
-      name = "nixpkgs-overlay";
-      description = "nixpkgs overlay";
-      check = isFunction;
-      merge = mergeOneOption;
-    };
-
-    isRegularNixFile = name: type: type == "regular" && hasSuffix ".nix";
-    removeNixSuffix = removeSuffix ".nix";
-
-    bogusArgForAttrNames = throw "This argument is bogus and was only passed to compute attribute names.";
-
-    overlayAttrsToOverlay =
+    overlayAttrsToNamedOverlays =
       overlayAttrs: mapAttrs (name: value: (final: prev: { ${name} = (value final prev); })) overlayAttrs;
+
+    overlayAttrsToOverlays = overlayAttrs: attrValues (overlayAttrsToNamedOverlays overlayAttrs);
 
   };
 }
