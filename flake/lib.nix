@@ -12,6 +12,7 @@ let
     hasSuffix
     removeSuffix
     attrValues
+    mapAttrs
     ;
 in
 {
@@ -38,6 +39,9 @@ in
     removeNixSuffix = removeSuffix ".nix";
 
     bogusArgForAttrNames = throw "This argument is bogus and was only passed to compute attribute names.";
+
+    overlayAttrsToOverlay =
+      overlayAttrs: mapAttrs (name: value: (final: prev: { ${name} = (value final prev); })) overlayAttrs;
 
   };
 }
