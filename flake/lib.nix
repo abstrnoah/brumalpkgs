@@ -15,20 +15,28 @@ let
     mapAttrs
     mapAttrsToList
     ;
-  inherit (self.lib)
-    overlayAttrsToNamedOverlays
-    ;
 in
 {
-  flake.lib = {
+  flake.lib = rec {
 
     bogusArgForAttrNames =
       { }: throw "This argument is bogus and was only passed to compute attribute names.";
 
-    overlayAttrsToNamedOverlays =
-      overlayAttrs: mapAttrs (name: value: (final: prev: { ${name} = (value final prev); })) overlayAttrs;
+    overlayPackagesToNamedOverlays =
+      overlayPackages:
+      mapAttrs (name: value: (final: prev: { ${name} = (value final prev); })) overlayPackages;
 
-    overlayAttrsToOverlays = overlayAttrs: attrValues (overlayAttrsToNamedOverlays overlayAttrs);
+    overlayPackagesToOverlays =
+      overlayPackages: attrValues (overlayPackagesToNamedOverlays overlayPackages);
+
+    overlayPackageSetsToNamedOverlays =
+      overlayPackageSets:
+      mapAttrs (
+        name: value: (final: prev: { ${name} = prev.${name} // (value final prev); })
+      ) overlayPackageSets;
+
+    overlayPackageSetsToOverlays =
+      overlayPackageSets: attrValues (overlayPackageSetsToNamedOverlays overlayPackageSets);
 
   };
 }

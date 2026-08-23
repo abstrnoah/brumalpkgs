@@ -13,7 +13,7 @@ let
     concatMap
     makeOverridable
     ;
-  inherit (self.lib) overlayAttrsToOverlays;
+  inherit (self.lib) overlayPackagesToOverlays overlayPackageSetsToOverlays;
 
   module =
     {
@@ -141,10 +141,9 @@ let
         };
       };
       config.brumalpkgs = {
-        overlays = concatMap overlayAttrsToOverlays [
-          cfg.overlayPackages
-          cfg.overlayPackageSets
-        ];
+        overlays =
+          (overlayPackagesToOverlays cfg.overlayPackages)
+          ++ (overlayPackageSetsToOverlays cfg.overlayPackageSets);
       };
       config.perSystem = (
         { system, ... }:

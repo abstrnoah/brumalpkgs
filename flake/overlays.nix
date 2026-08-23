@@ -6,13 +6,10 @@
 }:
 let
   inherit (lib) mergeAttrsList;
-  inherit (self.lib) overlayAttrsToNamedOverlays;
+  inherit (self.lib) overlayPackagesToNamedOverlays overlayPackageSetsToNamedOverlays;
 in
 {
-  flake.overlays = mergeAttrsList (
-    map overlayAttrsToNamedOverlays [
-      config.brumalpkgs.overlayPackages
-      config.brumalpkgs.overlayPackageSets
-    ]
-  );
+  flake.overlays =
+    (overlayPackagesToNamedOverlays config.brumalpkgs.overlayPackages)
+    // (overlayPackagesToNamedOverlays config.brumalpkgs.overlayPackageSets);
 }
