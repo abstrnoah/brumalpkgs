@@ -31,15 +31,9 @@
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } (import-tree [
-      ./flake/systems.nix
-      ./flake/flakeModules.nix
-      ./flake/formatter.nix
-      ./flake/packages.nix
+      ./flake
       ./modules
       ./packages/agenix.nix
       ./packages/vim-plugins.nix
-      ./flake/lib.nix
-      ./flake/brumalpkgs.nix
-      ./flake/overlays.nix
     ]);
 }
