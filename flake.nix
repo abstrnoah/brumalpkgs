@@ -37,5 +37,6 @@
       ./flake/packages.nix
       ./modules
       ./packages/agenix.nix
+      ./flake/lib.nix
     ]);
 }

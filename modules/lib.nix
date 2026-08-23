@@ -7,7 +7,8 @@ let
     in
     {
       options.flake.lib = mkOption {
-        type = types.attrsOf types.anything;
+        # NOTICE: The type `attrsOf anything` causes infinite recursion.
+        type = types.attrsOf types.raw;
         default = { };
         example = {
           myIdentityFunction = x: x;

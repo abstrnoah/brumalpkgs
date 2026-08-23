@@ -2,28 +2,27 @@
 
 let
 
-      inherit (lib)
-        mkOption
-        mkEnableOption
-        mkIf
-        types
-        mkAfter
-        mkForce
-        mapAttrs
-        concatMap
-        makeOverridable
-        ;
+  inherit (lib)
+    mkOption
+    mkEnableOption
+    mkIf
+    types
+    mkAfter
+    mkForce
+    mapAttrs
+    concatMap
+    makeOverridable
+    ;
   inherit (self.lib) overlayAttrsToOverlays;
 
   module =
     {
-      
+
       inputs,
       config,
       ...
     }:
     let
-
 
       cfg = config.brumalpkgs;
 
@@ -42,7 +41,7 @@ let
         Therefore, any overlays passed to the new factory should append, not replace, brumalpkgs.overlays.
         In contrast, we view brumalpkgs.config as setting new *default* config. So it doesn't make sense to deeply merge.
       */
-      brumalpkgsNixpkgsFactory =
+      brumalpkgsPkgsFactory =
         args@{
           system,
           overlays ? [ ],
@@ -86,7 +85,7 @@ let
             `inputs.myflake.myNixpkgsFactory`.
           '';
           readOnly = true;
-          default = brumalpkgsNixpkgsFactory;
+          default = brumalpkgsPkgsFactory;
         };
         config = mkOption {
           type = types.submodule {
@@ -113,17 +112,22 @@ let
           type = types.lazyAttrsOf (types.uniq types.raw);
           default = { };
         };
+        overlayPackageSets = mkOption {
+          type = types.lazyAttrsOf (types.uniq types.raw);
+          default = { };
+        };
       };
       config.brumalpkgs = {
-        overlays = [
-          (final: prev: {agenix = cfg.overlayPackages.agenix final prev; })
+        overlays = concatMap overlayAttrsToOverlays [
+          cfg.overlayPackages
+          cfg.overlayPackageSets
         ];
       };
       config.perSystem = (
         { system, ... }:
         {
           _module.args.pkgs = mkForce (
-           brumalpkgsNixpkgsFactory {
+            cfg.pkgsFactory {
               inherit system;
             }
           );
