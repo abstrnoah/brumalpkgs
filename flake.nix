@@ -33,10 +33,6 @@
     flake-parts.lib.mkFlake { inherit inputs; } (import-tree [
       ./flake
       ./modules
-      ./packages/agenix.nix
-      ./packages/vim-plugins.nix
-      ./packages/i3-new-workspace.nix
-      ./packages/emplacetree.nix
-      ./packages/pass
+      ./packages
     ]);
 }
