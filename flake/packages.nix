@@ -23,6 +23,6 @@ in
     in
     {
       legacyPackages = pkgs;
-      packages = packagesFromOverlayPackages // packagesFromOverlayPackageSets;
+      # packages = packagesFromOverlayPackages // packagesFromOverlayPackageSets;
     };
 }

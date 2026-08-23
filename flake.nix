@@ -31,8 +31,11 @@
       ...
     }:
     flake-parts.lib.mkFlake { inherit inputs; } (import-tree [
-      ./flake
+      ./flake/systems.nix
+      ./flake/flakeModules.nix
+      ./flake/formatter.nix
+      ./flake/packages.nix
       ./modules
-      # ./packages
+      ./packages/agenix.nix
     ]);
 }
