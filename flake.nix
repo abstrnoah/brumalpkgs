@@ -37,6 +37,7 @@
       ./flake/packages.nix
       ./modules
       ./packages/agenix.nix
+      ./packages/vim-plugins.nix
       ./flake/lib.nix
     ]);
 }
