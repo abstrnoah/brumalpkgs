@@ -1,27 +1,30 @@
-{ lib, self, ... }:
+{ self, ... }:
 
 let
 
   inherit (self.lib) overlayAttrsToOverlays;
-  inherit (lib)
-    mkOption
-    mkEnableOption
-    mkIf
-    types
-    mkAfter
-    mkForce
-    mapAttrs
-    concatMap
-    makeOverridable
-    ;
 
   module =
     {
+      lib,
       inputs,
       config,
       ...
     }:
     let
+
+      inherit (lib)
+        mkOption
+        mkEnableOption
+        mkIf
+        types
+        mkAfter
+        mkForce
+        mapAttrs
+        concatMap
+        makeOverridable
+        ;
+
       cfg = config.brumalpkgs;
 
       # NOTE TO SELF:
@@ -103,7 +106,9 @@ let
           };
         };
         overlays = mkOption {
-          type = types.listOf types.raw;
+          type = types.listOf (
+            types.uniq (types.functionTo (types.functionTo (types.lazyAttrsOf types.raw)))
+          );
           default = [ ];
         };
       };
@@ -112,9 +117,11 @@ let
       config.perSystem = (
         { system, ... }:
         {
-          _module.args.pkgs = mkForce (brumalpkgsNixpkgsFactory {
-            inherit system;
-          });
+          _module.args.pkgs = mkForce (
+            cfg.pkgsFactory {
+              inherit system;
+            }
+          );
         }
       );
     };
