@@ -27,8 +27,8 @@ The unique way of changing the upstream nixpkgs is by setting `inputs.brumalpkgs
 The output `flakeModules.default` provides the `config.brumalpkgs` flake module.
 The module's goal is to supply options for configuring the flake-level nixpkgs instance and make it available as the `pkgs` module argument.
 
-Am I reinventing the wheel? Perhaps. I admit I didn't try very hard to find an existing implementation. I've been unsatisfied with flake-parts' easyOverlays module for lack of ability to reason about behaviour. Generally I've found that nixpkgs is baked deeply into the Nix ecosystem, in ways which are often difficult to keep in sync or reason about. So I thought it would be easier to just create my own solution which I fully understand.
+Am I reinventing the wheel? Perhaps. I admit I didn't try very hard to find an existing implementation. I've been unsatisfied with flake-parts' easyOverlays module for lack of ability to reason about its behaviour. Generally I've found that nixpkgs is baked deeply into the Nix ecosystem, in ways which are often difficult to keep in sync or reason about. So I thought it would be easier to just create my own solution which I fully understand.
 
-Note that we do not make an effort to support multiple versions of the same nixpkgs in the same flake. (Although I do personally have two instances in my own dotfiles, for packages which must be "held back".) However, we do expose the module's resultant config as `brumalpkgs.config`, which may be passed to any nixpkgs you want.
+Note that we do not make an effort to support multiple versions of the same nixpkgs in the same flake. (Although I do personally have two instances in my own dotfiles, for packages which must be "held back".) We do provide the `brumalpkgs.pkgsWithBrumalpkgsOptions factory args` attribute, which may be useful for this purpose; see source code for now.
 
-See the source code for the module options.
+See the source code of `modules/brumalpkgs.nix` for the module options.
