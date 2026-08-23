@@ -1,5 +1,5 @@
 { self, config, ... }:
 {
   brumalpkgs.enable = true;
-  # flake.lib = { inherit (config.brumalpkgs) mkPkgs; };
+  flake.lib = { inherit (config.brumalpkgs) pkgsFactory; };
 }

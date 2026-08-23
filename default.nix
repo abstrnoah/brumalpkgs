@@ -1,1 +1,1 @@
-(builtins.getFlake (builtins.toString ./.)).lib.mkPkgs
+(builtins.getFlake (builtins.toString ./.)).lib.pkgsFactory
