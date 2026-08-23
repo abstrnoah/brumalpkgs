@@ -40,5 +40,6 @@
       ./packages/vim-plugins.nix
       ./flake/lib.nix
       ./flake/brumalpkgs.nix
+      ./flake/overlays.nix
     ]);
 }
