@@ -126,11 +126,7 @@ let
       config.perSystem = (
         { system, ... }:
         {
-          _module.args.pkgs = mkForce (
-            cfg.pkgsFactory {
-              inherit system;
-            }
-          );
+          _module.args.pkgs = mkIf cfg.enable (mkForce (cfg.pkgsFactory { inherit system; }));
         }
       );
     };
