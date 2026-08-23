@@ -35,5 +35,6 @@
       ./modules
       ./packages/agenix.nix
       ./packages/vim-plugins.nix
+      ./packages/i3-new-workspace.nix
     ]);
 }

@@ -18,5 +18,5 @@ let
 
 in
 {
-  brumalpkgs.overlayAttrs.${name} = final: prev: final.callPackage package { };
+  brumalpkgs.overlayPackages.${name} = final: prev: final.callPackage package { };
 }
