@@ -105,15 +105,15 @@ let
           };
         };
         overlays = mkOption {
-          type = types.listOf (types.uniq types.raw);
+          type = types.listOf (types.functionTo (types.functionTo (types.lazyAttrsOf types.raw)));
           default = [ ];
         };
         overlayPackages = mkOption {
-          type = types.lazyAttrsOf (types.uniq types.raw);
+          type = types.lazyAttrsOf (types.functionTo (types.functionTo types.package));
           default = { };
         };
         overlayPackageSets = mkOption {
-          type = types.lazyAttrsOf (types.uniq types.raw);
+          type = types.lazyAttrsOf (types.functionTo (types.functionTo (types.lazyAttrsOf types.package)));
           default = { };
         };
       };
